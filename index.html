@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Uma Última Pista</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#0f0f0f;
+    color:white;
+    font-family:Arial, sans-serif;
+    text-align:center;
+}
+
+.container{
+    max-width:700px;
+    padding:30px;
+}
+
+h1{
+    margin-bottom:20px;
+}
+
+#senhaArea{
+    display:none;
+}
+
+input{
+    padding:12px;
+    width:250px;
+    border:none;
+    border-radius:8px;
+    margin-top:15px;
+    text-align:center;
+    font-size:16px;
+}
+
+button{
+    padding:12px 20px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    margin-top:15px;
+    font-size:16px;
+}
+
+#presente{
+    display:none;
+    margin-top:25px;
+}
+
+a{
+    color:white;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+.erro{
+    color:#ff7b7b;
+    margin-top:10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div id="timerArea">
+        <h1>Seu presente será liberado em:</h1>
+        <h2 id="contador"></h2>
+    </div>
+
+    <div id="senhaArea">
+
+        <h1>🎉 Feliz Aniversário, Sofia! 🎉</h1>
+
+        <p>
+            Se você chegou até aqui, significa que conseguiu seguir todas as pistas.
+            <br><br>
+            Ainda falta apenas uma última resposta...
+        </p>
+
+        <input
+            type="text"
+            id="senha"
+            placeholder="Digite a senha">
+
+        <br>
+
+        <button onclick="verificarSenha()">
+            Confirmar
+        </button>
+
+        <div class="erro" id="erro"></div>
+
+        <div id="presente">
+
+            <h2>❤️ Eu também te amo ❤️</h2>
+
+            <p>
+                Obrigado por chegar até aqui.
+                <br><br>
+                Eu preparei algo especial para você.
+            </p>
+
+            <button>
+                <a href="https://www.mediafire.com/file/efyfz9c3o8xanu2/PARA_O_MEU.pdf/file" target="_blank">
+                    🎁 Abrir Seu Presente
+                </a>
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+const dataFinal = new Date("2026-06-03T00:00:00").getTime();
+
+const contador = document.getElementById("contador");
+
+const timer = setInterval(() => {
+
+    const agora = new Date().getTime();
+    const distancia = dataFinal - agora;
+
+    if(distancia <= 0){
+
+        clearInterval(timer);
+
+        document.getElementById("timerArea").style.display = "none";
+        document.getElementById("senhaArea").style.display = "block";
+
+        return;
+    }
+
+    const dias = Math.floor(distancia / (1000 * 60 * 60 * 24));
+    const horas = Math.floor((distancia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutos = Math.floor((distancia % (1000 * 60 * 60)) / (1000 * 60));
+    const segundos = Math.floor((distancia % (1000 * 60)) / 1000);
+
+    contador.innerHTML =
+    `${dias}d ${horas}h ${minutos}m ${segundos}s`;
+
+}, 1000);
+
+function verificarSenha(){
+
+    const senha =
+        document.getElementById("senha")
+        .value
+        .trim()
+        .toLowerCase();
+
+    if(senha === "eu te amo"){
+
+        document.getElementById("presente").style.display = "block";
+        document.getElementById("erro").innerHTML = "";
+
+    }else{
+
+        document.getElementById("erro").innerHTML =
+        "Essa não é a resposta que estou procurando.";
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
